@@ -1,0 +1,399 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.1",
+    "script_metadata_hash": "c74781727d990aaa1ae08f6f74b05958"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "df255d446dd9f1e6d1d2c3221b30944e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "6248fd83ad5f525c0168e4edc2510893",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"a-farming-country-that-buys-its-vegetables\">A farming country that buys its vegetables</h1>\n<span class=\"paragraph\"><strong>Nepal grows onions, garlic and rice, yet it imports more of them almost every year.</strong>\nThis notebook looks at eleven years of Nepal's customs records to ask three questions:</span>\n<ol>\n<li>How much does Nepal depend on India for onions?</li>\n<li>Why did garlic imports suddenly explode in one year?</li>\n<li>What happened to rice imports when India restricted rice exports?</li>\n</ol>\n<span class=\"paragraph\"><strong>Short answer:</strong> Nepal's imports of these foods are shaped less by what Nepalis eat\nthan by decisions made across the border.</span>\n<span class=\"paragraph\"><strong>Data:</strong> <a href=\"https://data.mendeley.com/datasets/89cjvbr8hx\" rel=\"noopener noreferrer\" target=\"_blank\">Harmonised Nepal Customs Trade Records, FY 2071/72\u20132082/83</a>\n(Department of Customs, Nepal; CC BY 4.0). I loaded the full file into SQLite and exported\nonly onion, garlic and rice imports into <code>food_imports.csv</code> for this notebook.</span>\n<span class=\"paragraph\"><strong>Units:</strong> <code>value</code> is in thousands of rupees. 1 crore = <code>value / 10,000</code>; 1 arba = 100 crore.\nNepal's fiscal year runs mid-July to mid-July, so 2080/81 = July 2023 to July 2024.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "904de88d218c408e8d4d0e2915581c13",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"setup\">Setup</h2>\n<span class=\"paragraph\">One row of the data = one product, in one fiscal year, at one level. Customs publishes\nevery import twice: once <strong>by product</strong> (<code>level = 'commodity'</code>) and once <strong>by product and\ncountry</strong> (<code>level = 'partner'</code>). Adding up both would count every rupee twice, so I split\nthem into two tables first.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "8779797907408c7c4aa7aaeba9501789",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "33625284f077b0be5fcf3930eb1a1ced",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='lEQa-0' random-id='84ddf318-71ee-8464-9d1b-da04228eac5c'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:94176.0,&#92;&quot;value&#92;&quot;:2529.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:93572376.0,&#92;&quot;value&#92;&quot;:2925221.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:6770461.0,&#92;&quot;value&#92;&quot;:410232.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:138240.0,&#92;&quot;value&#92;&quot;:15233.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07039000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Leeks and other alliaceous vegetables, nes&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:23630.0,&#92;&quot;value&#92;&quot;:686.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:340.0,&#92;&quot;value&#92;&quot;:135.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:346409088.0,&#92;&quot;value&#92;&quot;:9211622.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:103575.0,&#92;&quot;value&#92;&quot;:15353.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:1144418.0,&#92;&quot;value&#92;&quot;:55560.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;Italy&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:150.0,&#92;&quot;value&#92;&quot;:16.0}&#93;&quot;' data-total-rows='441' data-total-columns='9' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;fy_start&quot;,&#91;&quot;date&quot;,&quot;date&quot;&#93;&#93;,&#91;&quot;level&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;hs8&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;product&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;partner&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;unit_std&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;qty&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;value&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "10a9fd0bfeaa992ec43b723dd81cc37d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='PKri-0' random-id='94d9aac6-a176-d062-4b25-4ac5cc48b791'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;qty&#92;&quot;:95231510.0,&#92;&quot;value&#92;&quot;:3051897.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;qty&#92;&quot;:8433048.0,&#92;&quot;value&#92;&quot;:536810.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07039000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Leeks and other alliaceous vegetables, nes&#92;&quot;,&#92;&quot;qty&#92;&quot;:72763.0,&#92;&quot;value&#92;&quot;:2019.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;qty&#92;&quot;:94364309.0,&#92;&quot;value&#92;&quot;:2494769.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;qty&#92;&quot;:9286583.0,&#92;&quot;value&#92;&quot;:417983.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10063000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Semi-milled or wholly milled rice, whether or not polished&#92;&quot;,&#92;&quot;qty&#92;&quot;:391304084.0,&#92;&quot;value&#92;&quot;:18758447.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10064000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Broken rice&#92;&quot;,&#92;&quot;qty&#92;&quot;:44652922.0,&#92;&quot;value&#92;&quot;:1131868.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2016-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;qty&#92;&quot;:123345526.0,&#92;&quot;value&#92;&quot;:3983087.0038599996},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2016-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;qty&#92;&quot;:4736409.0,&#92;&quot;value&#92;&quot;:393370.02994},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2016-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07039000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Leeks and other alliaceous vegetables, nes&#92;&quot;,&#92;&quot;qty&#92;&quot;:2200.0,&#92;&quot;value&#92;&quot;:21.525}&#93;&quot;' data-total-rows='93' data-total-columns='6' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;fy_start&quot;,&#91;&quot;date&quot;,&quot;date&quot;&#93;&#93;,&#91;&quot;hs8&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;product&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;qty&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;value&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "b26b444a448ac122b95a52e8fc8b4ad4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Xref-0' random-id='81bd3220-0713-d829-4816-a50f79d85cd2'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;qty&#92;&quot;:94176.0,&#92;&quot;value&#92;&quot;:2529.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:93572376.0,&#92;&quot;value&#92;&quot;:2925221.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;qty&#92;&quot;:6770461.0,&#92;&quot;value&#92;&quot;:410232.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:138240.0,&#92;&quot;value&#92;&quot;:15233.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07039000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Leeks and other alliaceous vegetables, nes&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:23630.0,&#92;&quot;value&#92;&quot;:686.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;qty&#92;&quot;:340.0,&#92;&quot;value&#92;&quot;:135.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:346409088.0,&#92;&quot;value&#92;&quot;:9211622.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;qty&#92;&quot;:103575.0,&#92;&quot;value&#92;&quot;:15353.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:1144418.0,&#92;&quot;value&#92;&quot;:55560.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;Italy&#92;&quot;,&#92;&quot;qty&#92;&quot;:150.0,&#92;&quot;value&#92;&quot;:16.0}&#93;&quot;' data-total-rows='348' data-total-columns='7' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;fy_start&quot;,&#91;&quot;date&quot;,&quot;date&quot;&#93;&#93;,&#91;&quot;hs8&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;product&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;partner&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;qty&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;value&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "ca2fe4da0d7af55505d79d996b69b317",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Quick check:</strong> quantities should be in kilograms before I convert them to tonnes.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "d4a592a5fb335e18e4996662cdf979a2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='BYtC-0' random-id='e03287b8-2e85-d59e-ddbf-4cfc7e054ff3'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;rows&#92;&quot;:441}&#93;&quot;' data-total-rows='1' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;unit_std&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rows&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "1a43446c2d3558fc1867929a23458317",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"finding-1-one-indian-decision-cut-nepals-onion-imports-by-two-thirds\">Finding 1: one Indian decision cut Nepal's onion imports by two-thirds</h2>\n<span class=\"paragraph\">The 6-digit code <code>070310</code> is onions and shallots.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "3be20c0efb75b934a103cbe3736f5e54",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Kclp-0' random-id='59e0af9b-f6ee-af9d-7ac8-6d85c8beff30'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:305.2},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:398.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:466.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:527.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:297.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:246.8},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:617.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:675.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:215.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:442.2}&#93;&quot;' data-total-rows='11' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "2fb9b0608d6cfdc02ed052bce04715ef",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/vnd.vegalite.v6+json": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.4.1.json\",\n  \"config\": {\n    \"view\": {\n      \"continuousHeight\": 300,\n      \"continuousWidth\": 300,\n      \"stroke\": null\n    }\n  },\n  \"data\": {\n    \"name\": \"data-4d7a95efee3e77eab5af77a37eeb0ccc\"\n  },\n  \"datasets\": {\n    \"data-4d7a95efee3e77eab5af77a37eeb0ccc\": [\n      {\n        \"fy\": \"2072/73\",\n        \"rs_crore\": 305.2\n      },\n      {\n        \"fy\": \"2073/74\",\n        \"rs_crore\": 398.3\n      },\n      {\n        \"fy\": \"2074/75\",\n        \"rs_crore\": 466.7\n      },\n      {\n        \"fy\": \"2075/76\",\n        \"rs_crore\": 527.0\n      },\n      {\n        \"fy\": \"2076/77\",\n        \"rs_crore\": 297.7\n      },\n      {\n        \"fy\": \"2077/78\",\n        \"rs_crore\": 246.8\n      },\n      {\n        \"fy\": \"2078/79\",\n        \"rs_crore\": 617.1\n      },\n      {\n        \"fy\": \"2079/80\",\n        \"rs_crore\": 675.1\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"rs_crore\": 215.4\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"rs_crore\": 442.2\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"rs_crore\": 798.1\n      }\n    ]\n  },\n  \"height\": 300,\n  \"layer\": [\n    {\n      \"encoding\": {\n        \"color\": {\n          \"condition\": {\n            \"test\": \"(datum.fy === '2080/81')\",\n            \"value\": \"#378ADD\"\n          },\n          \"value\": \"#B4B2A9\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"fy\",\n            \"title\": \"Fiscal year\",\n            \"type\": \"ordinal\"\n          },\n          {\n            \"field\": \"rs_crore\",\n            \"title\": \"Rs crore\",\n            \"type\": \"quantitative\"\n          }\n        ],\n        \"x\": {\n          \"axis\": {\n            \"labelAngle\": 0\n          },\n          \"field\": \"fy\",\n          \"title\": null,\n          \"type\": \"ordinal\"\n        },\n        \"y\": {\n          \"axis\": null,\n          \"field\": \"rs_crore\",\n          \"title\": \"Rs crore\",\n          \"type\": \"quantitative\"\n        }\n      },\n      \"mark\": {\n        \"size\": 34,\n        \"type\": \"bar\"\n      }\n    },\n    {\n      \"encoding\": {\n        \"text\": {\n          \"field\": \"rs_crore\",\n          \"format\": \",.0f\",\n          \"type\": \"quantitative\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"fy\",\n            \"title\": \"Fiscal year\",\n            \"type\": \"ordinal\"\n          },\n          {\n            \"field\": \"rs_crore\",\n            \"title\": \"Rs crore\",\n            \"type\": \"quantitative\"\n          }\n        ],\n        \"x\": {\n          \"axis\": {\n            \"labelAngle\": 0\n          },\n          \"field\": \"fy\",\n          \"title\": null,\n          \"type\": \"ordinal\"\n        },\n        \"y\": {\n          \"axis\": null,\n          \"field\": \"rs_crore\",\n          \"title\": \"Rs crore\",\n          \"type\": \"quantitative\"\n        }\n      },\n      \"mark\": {\n        \"dy\": -8,\n        \"type\": \"text\"\n      }\n    }\n  ],\n  \"title\": {\n    \"anchor\": \"start\",\n    \"subtitle\": \"Nepal's onion imports, Rs crore per fiscal year \u00b7 blue = 2080/81, India's ban ran Dec 2023 to May 2024\",\n    \"text\": \"Onion imports fell by two-thirds in the year India banned onion exports\"\n  },\n  \"usermeta\": {\n    \"embedOptions\": {}\n  },\n  \"width\": \"container\"\n}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "05ee1015aee6e14b7441681e8370f3dd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">In 2080/81 (July 2023 to July 2024), Nepal imported Rs 215 crore of onions, down from\nRs 675 crore the year before. India banned onion exports from 8 December 2023 to\n4 May 2024. India's own figures show its onion exports to Nepal falling from\n1.76 lakh tonnes in 2022\u201323 to 0.81 lakh tonnes in 2023\u201324. Once the ban lifted,\nimports bounced back to a record Rs 798 crore in 2082/83.</span>\n<span class=\"paragraph\"><strong>What it means:</strong> Nepal has no buffer. When India stops selling onions, Nepal's supply shrinks with it.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "ab229eeb273a5e5065aae69bc15e8b2c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"finding-2-for-one-year-nepal-became-a-garlic-transit-route\">Finding 2: for one year, Nepal became a garlic transit route</h2>\n<span class=\"paragraph\">Garlic (<code>070320</code>) went from about Rs 54 crore to Rs 675 crore in rupee terms. Rupee value can\nrise because you buy <strong>more</strong>, or because each kg costs <strong>more</strong>, so first I separate the two.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "387604d04071c2d134e08916b6308ca6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='iLit-0' random-id='4a644096-0d32-46b2-fd60-8085e04749bd'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:53.7,&#92;&quot;tonnes&#92;&quot;:8433.0,&#92;&quot;rs_per_kg&#92;&quot;:63.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:39.3,&#92;&quot;tonnes&#92;&quot;:4736.0,&#92;&quot;rs_per_kg&#92;&quot;:83.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:61.4,&#92;&quot;tonnes&#92;&quot;:6966.0,&#92;&quot;rs_per_kg&#92;&quot;:88.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:37.2,&#92;&quot;tonnes&#92;&quot;:4930.0,&#92;&quot;rs_per_kg&#92;&quot;:75.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:31.5,&#92;&quot;tonnes&#92;&quot;:3113.0,&#92;&quot;rs_per_kg&#92;&quot;:101.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:106.0,&#92;&quot;tonnes&#92;&quot;:10061.0,&#92;&quot;rs_per_kg&#92;&quot;:105.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:105.4,&#92;&quot;tonnes&#92;&quot;:9141.0,&#92;&quot;rs_per_kg&#92;&quot;:115.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:111.3,&#92;&quot;tonnes&#92;&quot;:9094.0,&#92;&quot;rs_per_kg&#92;&quot;:122.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:222.5,&#92;&quot;tonnes&#92;&quot;:17041.0,&#92;&quot;rs_per_kg&#92;&quot;:130.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:675.4,&#92;&quot;tonnes&#92;&quot;:51256.0,&#92;&quot;rs_per_kg&#92;&quot;:131.8}&#93;&quot;' data-total-rows='11' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;tonnes&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;rs_per_kg&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "81e0412d9a02fd0cf7e6f4c787af4b39",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/vnd.vegalite.v6+json": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.4.1.json\",\n  \"config\": {\n    \"view\": {\n      \"continuousHeight\": 300,\n      \"continuousWidth\": 300,\n      \"stroke\": null\n    }\n  },\n  \"data\": {\n    \"name\": \"data-b5b3bc7f645d5d39aa13e1d7128cac49\"\n  },\n  \"datasets\": {\n    \"data-b5b3bc7f645d5d39aa13e1d7128cac49\": [\n      {\n        \"fy\": \"2072/73\",\n        \"rs_crore\": 53.7,\n        \"rs_per_kg\": 63.7,\n        \"tonnes\": 8433.0\n      },\n      {\n        \"fy\": \"2073/74\",\n        \"rs_crore\": 39.3,\n        \"rs_per_kg\": 83.1,\n        \"tonnes\": 4736.0\n      },\n      {\n        \"fy\": \"2074/75\",\n        \"rs_crore\": 61.4,\n        \"rs_per_kg\": 88.1,\n        \"tonnes\": 6966.0\n      },\n      {\n        \"fy\": \"2075/76\",\n        \"rs_crore\": 37.2,\n        \"rs_per_kg\": 75.4,\n        \"tonnes\": 4930.0\n      },\n      {\n        \"fy\": \"2076/77\",\n        \"rs_crore\": 31.5,\n        \"rs_per_kg\": 101.3,\n        \"tonnes\": 3113.0\n      },\n      {\n        \"fy\": \"2077/78\",\n        \"rs_crore\": 106.0,\n        \"rs_per_kg\": 105.3,\n        \"tonnes\": 10061.0\n      },\n      {\n        \"fy\": \"2078/79\",\n        \"rs_crore\": 105.4,\n        \"rs_per_kg\": 115.3,\n        \"tonnes\": 9141.0\n      },\n      {\n        \"fy\": \"2079/80\",\n        \"rs_crore\": 111.3,\n        \"rs_per_kg\": 122.4,\n        \"tonnes\": 9094.0\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"rs_crore\": 222.5,\n        \"rs_per_kg\": 130.6,\n        \"tonnes\": 17041.0\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"rs_crore\": 675.4,\n        \"rs_per_kg\": 131.8,\n        \"tonnes\": 51256.0\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"rs_crore\": 252.0,\n        \"rs_per_kg\": 138.9,\n        \"tonnes\": 18148.0\n      }\n    ]\n  },\n  \"height\": 300,\n  \"layer\": [\n    {\n      \"encoding\": {\n        \"color\": {\n          \"condition\": {\n            \"test\": \"(datum.fy === '2081/82')\",\n            \"value\": \"#378ADD\"\n          },\n          \"value\": \"#B4B2A9\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"fy\",\n            \"title\": \"Fiscal year\",\n            \"type\": \"ordinal\"\n          },\n          {\n            \"field\": \"tonnes\",\n            \"format\": \",.0f\",\n            \"title\": \"Tonnes\",\n            \"type\": \"quantitative\"\n          }\n        ],\n        \"x\": {\n          \"axis\": {\n            \"labelAngle\": 0\n          },\n          \"field\": \"fy\",\n          \"title\": null,\n          \"type\": \"ordinal\"\n        },\n        \"y\": {\n          \"field\": \"tonnes\",\n          \"title\": \"Tonnes imported\",\n          \"type\": \"quantitative\"\n        }\n      },\n      \"mark\": {\n        \"size\": 34,\n        \"type\": \"bar\"\n      }\n    },\n    {\n      \"encoding\": {\n        \"tooltip\": [\n          {\n            \"field\": \"fy\",\n            \"title\": \"Fiscal year\",\n            \"type\": \"ordinal\"\n          },\n          {\n            \"field\": \"rs_per_kg\",\n            \"title\": \"Rs per kg\",\n            \"type\": \"quantitative\"\n          }\n        ],\n        \"x\": {\n          \"axis\": {\n            \"labelAngle\": 0\n          },\n          \"field\": \"fy\",\n          \"title\": null,\n          \"type\": \"ordinal\"\n        },\n        \"y\": {\n          \"field\": \"rs_per_kg\",\n          \"title\": \"Import price, Rs per kg\",\n          \"type\": \"quantitative\"\n        }\n      },\n      \"mark\": {\n        \"color\": \"#444441\",\n        \"point\": {\n          \"color\": \"#444441\"\n        },\n        \"type\": \"line\"\n      }\n    }\n  ],\n  \"resolve\": {\n    \"scale\": {\n      \"y\": \"independent\"\n    }\n  },\n  \"title\": {\n    \"anchor\": \"start\",\n    \"subtitle\": \"Bars: tonnes imported (left axis) \u00b7 line: import price per kg (right axis)\",\n    \"text\": \"Garlic tonnes tripled in 2081/82 while the price per kg barely moved\"\n  },\n  \"usermeta\": {\n    \"embedOptions\": {}\n  },\n  \"width\": \"container\"\n}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "282d03b497664b384c59f798e6496825",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">The jump was in <strong>quantity</strong>, not price. So where did the garlic come from?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "9a6eddc00ce4dde37a996dfa771a529a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='qnkX-0' random-id='4d3551d4-69f2-fd65-bd96-0c64c287b120'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:50.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:3.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;Other&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:0.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:36.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:60.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:0.8},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;Other&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:0.2},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:29.5},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2.1}&#93;&quot;' data-total-rows='25' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;source&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "cb21ccf1a31c2c673624b3109a1a7eb8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/vnd.vegalite.v6+json": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.4.1.json\",\n  \"config\": {\n    \"view\": {\n      \"continuousHeight\": 300,\n      \"continuousWidth\": 300,\n      \"stroke\": null\n    }\n  },\n  \"data\": {\n    \"name\": \"data-5a55fbf067f619eb7591dec03a722013\"\n  },\n  \"datasets\": {\n    \"data-5a55fbf067f619eb7591dec03a722013\": [\n      {\n        \"fy\": \"2072/73\",\n        \"rs_crore\": 50.3,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2072/73\",\n        \"rs_crore\": 3.4,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2072/73\",\n        \"rs_crore\": 0.0,\n        \"source\": \"Other\"\n      },\n      {\n        \"fy\": \"2073/74\",\n        \"rs_crore\": 36.6,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2073/74\",\n        \"rs_crore\": 2.7,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2074/75\",\n        \"rs_crore\": 60.4,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2074/75\",\n        \"rs_crore\": 0.8,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2074/75\",\n        \"rs_crore\": 0.2,\n        \"source\": \"Other\"\n      },\n      {\n        \"fy\": \"2076/77\",\n        \"rs_crore\": 29.5,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2076/77\",\n        \"rs_crore\": 2.1,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2077/78\",\n        \"rs_crore\": 104.9,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2077/78\",\n        \"rs_crore\": 1.0,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2078/79\",\n        \"rs_crore\": 104.3,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2078/79\",\n        \"rs_crore\": 1.0,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2078/79\",\n        \"rs_crore\": 0.0,\n        \"source\": \"Other\"\n      },\n      {\n        \"fy\": \"2079/80\",\n        \"rs_crore\": 110.5,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2079/80\",\n        \"rs_crore\": 0.8,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"rs_crore\": 222.4,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"rs_crore\": 0.1,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"rs_crore\": 0.0,\n        \"source\": \"Other\"\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"rs_crore\": 670.0,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"rs_crore\": 5.4,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"rs_crore\": 251.5,\n        \"source\": \"China\"\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"rs_crore\": 0.5,\n        \"source\": \"India\"\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"rs_crore\": 0.0,\n        \"source\": \"Other\"\n      }\n    ]\n  },\n  \"encoding\": {\n    \"color\": {\n      \"field\": \"source\",\n      \"legend\": {\n        \"orient\": \"top-left\"\n      },\n      \"scale\": {\n        \"domain\": [\n          \"China\",\n          \"India\",\n          \"Other\"\n        ],\n        \"range\": [\n          \"#378ADD\",\n          \"#B4B2A9\",\n          \"#D3D1C7\"\n        ]\n      },\n      \"title\": null,\n      \"type\": \"nominal\"\n    },\n    \"order\": {\n      \"field\": \"source\",\n      \"type\": \"nominal\"\n    },\n    \"tooltip\": [\n      {\n        \"field\": \"fy\",\n        \"title\": \"Fiscal year\",\n        \"type\": \"ordinal\"\n      },\n      {\n        \"field\": \"source\",\n        \"type\": \"nominal\"\n      },\n      {\n        \"field\": \"rs_crore\",\n        \"title\": \"Rs crore\",\n        \"type\": \"quantitative\"\n      }\n    ],\n    \"x\": {\n      \"axis\": {\n        \"labelAngle\": 0\n      },\n      \"field\": \"fy\",\n      \"title\": null,\n      \"type\": \"ordinal\"\n    },\n    \"y\": {\n      \"aggregate\": \"sum\",\n      \"field\": \"rs_crore\",\n      \"title\": \"Rs crore\",\n      \"type\": \"quantitative\"\n    }\n  },\n  \"height\": 300,\n  \"mark\": {\n    \"size\": 34,\n    \"type\": \"bar\"\n  },\n  \"title\": {\n    \"anchor\": \"start\",\n    \"subtitle\": \"Garlic imports by country, Rs crore \u00b7 2075/76 has no by-country data\",\n    \"text\": \"Almost all of Nepal's garlic comes from China\"\n  },\n  \"usermeta\": {\n    \"embedOptions\": {}\n  },\n  \"width\": \"container\"\n}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "fd914ca01ef2f192d7002f3afb3e5f9a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">In 2081/82, Rs 670 of the Rs 675 crore came from China. Nepal didn't suddenly eat three\ntimes more garlic, and outside reporting explains where it went:</span>\n<ul>\n<li>India has banned imports of Chinese garlic since 6 September 2005, after fungus was\n  repeatedly found in shipments. Smuggling through Nepal was already being reported in 2015.</li>\n<li>What changed in 2024 was the price gap. Indian farmers had moved to other crops after low\n  garlic prices, a drought disrupted planting, and Indian prices reached about INR 500/kg in\n  December 2024, inside Nepal's fiscal year 2081/82.</li>\n<li>Nepal's Department of Customs said its own preliminary study found garlic being imported\n  from China and smuggled to India, and in February 2025 Nepal tightened imports of Chinese garlic.</li>\n</ul>\n<span class=\"paragraph\"><strong>What it means:</strong> customs data alone was enough to spot the pattern: a sudden jump in\nquantity, a flat price, and one source country.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "de86b4ac79b04734f7f8c4c5006ac00a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"finding-3-indias-rice-restrictions-cut-nepals-milled-rice-imports-by-83\">Finding 3: India's rice restrictions cut Nepal's milled rice imports by 83%</h2>\n<span class=\"paragraph\">Rice (<code>1006</code>) is Nepal's biggest food import. It comes in four types, split by 6-digit code.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "4eafa3612230e25106f7e42fde6d3c41",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='ulZA-0' random-id='1bb8f5bf-ca99-8221-56cb-4c730e592014'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:1.13},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.82},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.73},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:1.12},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.93},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:2.61},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:1.54},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.29},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.31}&#93;&quot;' data-total-rows='44' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rice_type&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_arba&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "1267dbbea32384f41209616cd18731a9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='ecfG-0' random-id='f7607666-0d26-7376-1cb4-22afe62c73a4'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1875.8,&#92;&quot;tonnes&#92;&quot;:391304.0,&#92;&quot;rs_per_kg&#92;&quot;:47.9},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1875.9,&#92;&quot;tonnes&#92;&quot;:393923.0,&#92;&quot;rs_per_kg&#92;&quot;:47.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2279.9,&#92;&quot;tonnes&#92;&quot;:498198.0,&#92;&quot;rs_per_kg&#92;&quot;:45.8},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2459.2,&#92;&quot;tonnes&#92;&quot;:488982.0,&#92;&quot;rs_per_kg&#92;&quot;:50.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2223.8,&#92;&quot;tonnes&#92;&quot;:410919.0,&#92;&quot;rs_per_kg&#92;&quot;:54.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2762.1,&#92;&quot;tonnes&#92;&quot;:546877.0,&#92;&quot;rs_per_kg&#92;&quot;:50.5},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2904.6,&#92;&quot;tonnes&#92;&quot;:528375.0,&#92;&quot;rs_per_kg&#92;&quot;:55.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1562.6,&#92;&quot;tonnes&#92;&quot;:225042.0,&#92;&quot;rs_per_kg&#92;&quot;:69.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:928.8,&#92;&quot;tonnes&#92;&quot;:88694.0,&#92;&quot;rs_per_kg&#92;&quot;:104.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1836.0,&#92;&quot;tonnes&#92;&quot;:234128.0,&#92;&quot;rs_per_kg&#92;&quot;:78.4}&#93;&quot;' data-total-rows='22' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rice_type&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;tonnes&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;rs_per_kg&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "0a53ed6dc053d0420ded00bf8f98cb48",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/vnd.vegalite.v6+json": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.4.1.json\",\n  \"config\": {\n    \"view\": {\n      \"continuousHeight\": 300,\n      \"continuousWidth\": 300,\n      \"stroke\": null\n    }\n  },\n  \"data\": {\n    \"name\": \"data-6d32cf450aab72b0449b229628d29a6b\"\n  },\n  \"datasets\": {\n    \"data-6d32cf450aab72b0449b229628d29a6b\": [\n      {\n        \"fy\": \"2072/73\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 1875.8,\n        \"rs_per_kg\": 47.9,\n        \"tonnes\": 391304.0\n      },\n      {\n        \"fy\": \"2073/74\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 1875.9,\n        \"rs_per_kg\": 47.6,\n        \"tonnes\": 393923.0\n      },\n      {\n        \"fy\": \"2074/75\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2279.9,\n        \"rs_per_kg\": 45.8,\n        \"tonnes\": 498198.0\n      },\n      {\n        \"fy\": \"2075/76\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2459.2,\n        \"rs_per_kg\": 50.3,\n        \"tonnes\": 488982.0\n      },\n      {\n        \"fy\": \"2076/77\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2223.8,\n        \"rs_per_kg\": 54.1,\n        \"tonnes\": 410919.0\n      },\n      {\n        \"fy\": \"2077/78\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2762.1,\n        \"rs_per_kg\": 50.5,\n        \"tonnes\": 546877.0\n      },\n      {\n        \"fy\": \"2078/79\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2904.6,\n        \"rs_per_kg\": 55.0,\n        \"tonnes\": 528375.0\n      },\n      {\n        \"fy\": \"2079/80\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 1562.6,\n        \"rs_per_kg\": 69.4,\n        \"tonnes\": 225042.0\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 928.8,\n        \"rs_per_kg\": 104.7,\n        \"tonnes\": 88694.0\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 1836.0,\n        \"rs_per_kg\": 78.4,\n        \"tonnes\": 234128.0\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2038.5,\n        \"rs_per_kg\": 80.0,\n        \"tonnes\": 254733.0\n      },\n      {\n        \"fy\": \"2072/73\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 249.5,\n        \"rs_per_kg\": 26.4,\n        \"tonnes\": 94364.0\n      },\n      {\n        \"fy\": \"2073/74\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 428.7,\n        \"rs_per_kg\": 26.3,\n        \"tonnes\": 163302.0\n      },\n      {\n        \"fy\": \"2074/75\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 597.3,\n        \"rs_per_kg\": 27.8,\n        \"tonnes\": 215051.0\n      },\n      {\n        \"fy\": \"2075/76\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 684.6,\n        \"rs_per_kg\": 29.1,\n        \"tonnes\": 235168.0\n      },\n      {\n        \"fy\": \"2076/77\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 1048.0,\n        \"rs_per_kg\": 30.1,\n        \"tonnes\": 348336.0\n      },\n      {\n        \"fy\": \"2077/78\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 2055.0,\n        \"rs_per_kg\": 29.4,\n        \"tonnes\": 698062.0\n      },\n      {\n        \"fy\": \"2078/79\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 1699.1,\n        \"rs_per_kg\": 30.8,\n        \"tonnes\": 551749.0\n      },\n      {\n        \"fy\": \"2079/80\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 2075.1,\n        \"rs_per_kg\": 37.2,\n        \"tonnes\": 557753.0\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 1294.1,\n        \"rs_per_kg\": 40.3,\n        \"tonnes\": 321119.0\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 2152.4,\n        \"rs_per_kg\": 40.3,\n        \"tonnes\": 533715.0\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 1914.6,\n        \"rs_per_kg\": 40.1,\n        \"tonnes\": 477910.0\n      }\n    ]\n  },\n  \"height\": 300,\n  \"layer\": [\n    {\n      \"encoding\": {\n        \"color\": {\n          \"condition\": {\n            \"test\": \"((datum.fy === '2079/80') || (datum.fy === '2080/81'))\",\n            \"value\": \"#378ADD\"\n          },\n          \"value\": \"#B4B2A9\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"fy\",\n            \"title\": \"Fiscal year\",\n            \"type\": \"ordinal\"\n          },\n          {\n            \"field\": \"tonnes\",\n            \"format\": \",.0f\",\n            \"title\": \"Tonnes\",\n            \"type\": \"quantitative\"\n          }\n        ],\n        \"x\": {\n          \"axis\": {\n            \"labelAngle\": 0\n          },\n          \"field\": \"fy\",\n          \"title\": null,\n          \"type\": \"ordinal\"\n        },\n        \"y\": {\n          \"axis\": null,\n          \"field\": \"tonnes\",\n          \"type\": \"quantitative\"\n        }\n      },\n      \"mark\": {\n        \"size\": 34,\n        \"type\": \"bar\"\n      },\n      \"transform\": [\n        {\n          \"filter\": \"(datum.rice_type === 'Milled')\"\n        }\n      ]\n    },\n    {\n      \"encoding\": {\n        \"text\": {\n          \"field\": \"k\",\n          \"format\": \",.0f\",\n          \"type\": \"quantitative\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"fy\",\n            \"title\": \"Fiscal year\",\n            \"type\": \"ordinal\"\n          },\n          {\n            \"field\": \"tonnes\",\n            \"format\": \",.0f\",\n            \"title\": \"Tonnes\",\n            \"type\": \"quantitative\"\n          }\n        ],\n        \"x\": {\n          \"axis\": {\n            \"labelAngle\": 0\n          },\n          \"field\": \"fy\",\n          \"title\": null,\n          \"type\": \"ordinal\"\n        },\n        \"y\": {\n          \"axis\": null,\n          \"field\": \"tonnes\",\n          \"type\": \"quantitative\"\n        }\n      },\n      \"mark\": {\n        \"dy\": -8,\n        \"type\": \"text\"\n      },\n      \"transform\": [\n        {\n          \"filter\": \"(datum.rice_type === 'Milled')\"\n        },\n        {\n          \"as\": \"k\",\n          \"calculate\": \"datum.tonnes / 1000\"\n        }\n      ]\n    }\n  ],\n  \"title\": {\n    \"anchor\": \"start\",\n    \"subtitle\": \"Nepal's milled rice imports, thousand tonnes \u00b7 blue = years under India's restrictions (Sep 2022 to Sep 2024)\",\n    \"text\": \"Milled rice imports fell 83% while India restricted rice exports\"\n  },\n  \"usermeta\": {\n    \"embedOptions\": {}\n  },\n  \"width\": \"container\"\n}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "212724b8b174063b055add2c1661f581",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><table>\n<thead>\n<tr>\n<th>Nepal fiscal year</th>\n<th>What India did</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>2079/80 (Jul 2022 \u2013 Jul 2023)</td>\n<td>9 Sep 2022: banned broken rice exports and put a 20% duty on several types of rice</td>\n</tr>\n<tr>\n<td>2080/81 (Jul 2023 \u2013 Jul 2024)</td>\n<td>20 Jul 2023: banned non-basmati white rice exports</td>\n</tr>\n<tr>\n<td>2081/82 (Jul 2024 \u2013 Jul 2025)</td>\n<td>28 Sep 2024: lifted the ban, replacing it with a floor price</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Milled rice fell from 528,375 tonnes in 2078/79 to 88,694 tonnes in 2080/81. The fall was in\nquantity: the import price per kg roughly doubled over the same years. These tonnes match what\nthe Kathmandu Post reported from the same customs data.</span>\n<span class=\"paragraph\"><strong>Why did the price per kg double?</strong> From 2079/80, customs labels milled rice as basmati\n(<code>10063010</code>) or other (<code>10063090</code>). India's ban covered non-basmati white rice, so I split the two.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "3fbba5d1156ff155ad7c287dcac8c131",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='aLJB-0' random-id='e0a65d16-ce9d-707f-1e5a-9e27572805a2'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:50801.0,&#92;&quot;rs_per_kg&#92;&quot;:95.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:174242.0,&#92;&quot;rs_per_kg&#92;&quot;:62.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:48987.0,&#92;&quot;rs_per_kg&#92;&quot;:127.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:39707.0,&#92;&quot;rs_per_kg&#92;&quot;:76.9},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:68710.0,&#92;&quot;rs_per_kg&#92;&quot;:109.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:165418.0,&#92;&quot;rs_per_kg&#92;&quot;:65.5},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2082/83&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:71622.0,&#92;&quot;rs_per_kg&#92;&quot;:117.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2082/83&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:183111.0,&#92;&quot;rs_per_kg&#92;&quot;:65.4}&#93;&quot;' data-total-rows='8' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;kind&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;tonnes&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;rs_per_kg&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "cd20ca92aec9b9724d48334f376016cd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/vnd.vegalite.v6+json": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.4.1.json\",\n  \"config\": {\n    \"view\": {\n      \"continuousHeight\": 300,\n      \"continuousWidth\": 300,\n      \"stroke\": null\n    }\n  },\n  \"data\": {\n    \"name\": \"data-916cf3468a168f9564686957186ccdac\"\n  },\n  \"datasets\": {\n    \"data-916cf3468a168f9564686957186ccdac\": [\n      {\n        \"fy\": \"2079/80\",\n        \"kind\": \"Basmati\",\n        \"rs_per_kg\": 95.1,\n        \"tonnes\": 50801.0\n      },\n      {\n        \"fy\": \"2079/80\",\n        \"kind\": \"Other milled rice\",\n        \"rs_per_kg\": 62.0,\n        \"tonnes\": 174242.0\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"kind\": \"Basmati\",\n        \"rs_per_kg\": 127.3,\n        \"tonnes\": 48987.0\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"kind\": \"Other milled rice\",\n        \"rs_per_kg\": 76.9,\n        \"tonnes\": 39707.0\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"kind\": \"Basmati\",\n        \"rs_per_kg\": 109.6,\n        \"tonnes\": 68710.0\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"kind\": \"Other milled rice\",\n        \"rs_per_kg\": 65.5,\n        \"tonnes\": 165418.0\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"kind\": \"Basmati\",\n        \"rs_per_kg\": 117.4,\n        \"tonnes\": 71622.0\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"kind\": \"Other milled rice\",\n        \"rs_per_kg\": 65.4,\n        \"tonnes\": 183111.0\n      }\n    ]\n  },\n  \"encoding\": {\n    \"color\": {\n      \"field\": \"kind\",\n      \"legend\": {\n        \"direction\": \"horizontal\",\n        \"orient\": \"top\",\n        \"symbolType\": \"square\"\n      },\n      \"scale\": {\n        \"domain\": [\n          \"Other milled rice\",\n          \"Basmati\"\n        ],\n        \"range\": [\n          \"#378ADD\",\n          \"#B4B2A9\"\n        ]\n      },\n      \"title\": null,\n      \"type\": \"nominal\"\n    },\n    \"order\": {\n      \"field\": \"kind\",\n      \"sort\": \"descending\",\n      \"type\": \"nominal\"\n    },\n    \"tooltip\": [\n      {\n        \"field\": \"fy\",\n        \"title\": \"Fiscal year\",\n        \"type\": \"ordinal\"\n      },\n      {\n        \"field\": \"kind\",\n        \"type\": \"nominal\"\n      },\n      {\n        \"field\": \"tonnes\",\n        \"format\": \",.0f\",\n        \"title\": \"Tonnes\",\n        \"type\": \"quantitative\"\n      },\n      {\n        \"field\": \"rs_per_kg\",\n        \"title\": \"Rs per kg\",\n        \"type\": \"quantitative\"\n      }\n    ],\n    \"x\": {\n      \"axis\": {\n        \"labelAngle\": 0\n      },\n      \"field\": \"fy\",\n      \"title\": null,\n      \"type\": \"ordinal\"\n    },\n    \"y\": {\n      \"field\": \"tonnes\",\n      \"title\": \"Tonnes imported\",\n      \"type\": \"quantitative\"\n    }\n  },\n  \"height\": 280,\n  \"mark\": {\n    \"size\": 40,\n    \"type\": \"bar\"\n  },\n  \"title\": {\n    \"anchor\": \"start\",\n    \"subtitle\": \"Milled rice imports by kind, tonnes \u00b7 basmati is labelled separately from 2079/80\",\n    \"text\": \"The ban hit non-basmati rice; basmati barely moved\"\n  },\n  \"usermeta\": {\n    \"embedOptions\": {}\n  },\n  \"width\": \"container\"\n}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "c3f9eee40fc6d449a56e345b8e3ee564",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Between 2079/80 and 2080/81, non-basmati milled rice fell from 174,242 to 39,707 tonnes (down 77%),\nwhile basmati went from 50,801 to 48,987 tonnes. Basmati costs more per kg (about Rs 127 against\nRs 77 in 2080/81), so as it became more than half of what Nepal still imported, the average price\nper kg rose. The price jump reflects a change in <strong>what</strong> Nepal bought, not just higher prices.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "91a9d0012585dc6a9b286d2f08aa8f02",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/vnd.vegalite.v6+json": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.4.1.json\",\n  \"config\": {\n    \"view\": {\n      \"continuousHeight\": 300,\n      \"continuousWidth\": 300,\n      \"stroke\": null\n    }\n  },\n  \"data\": {\n    \"name\": \"data-6d32cf450aab72b0449b229628d29a6b\"\n  },\n  \"datasets\": {\n    \"data-6d32cf450aab72b0449b229628d29a6b\": [\n      {\n        \"fy\": \"2072/73\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 1875.8,\n        \"rs_per_kg\": 47.9,\n        \"tonnes\": 391304.0\n      },\n      {\n        \"fy\": \"2073/74\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 1875.9,\n        \"rs_per_kg\": 47.6,\n        \"tonnes\": 393923.0\n      },\n      {\n        \"fy\": \"2074/75\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2279.9,\n        \"rs_per_kg\": 45.8,\n        \"tonnes\": 498198.0\n      },\n      {\n        \"fy\": \"2075/76\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2459.2,\n        \"rs_per_kg\": 50.3,\n        \"tonnes\": 488982.0\n      },\n      {\n        \"fy\": \"2076/77\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2223.8,\n        \"rs_per_kg\": 54.1,\n        \"tonnes\": 410919.0\n      },\n      {\n        \"fy\": \"2077/78\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2762.1,\n        \"rs_per_kg\": 50.5,\n        \"tonnes\": 546877.0\n      },\n      {\n        \"fy\": \"2078/79\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2904.6,\n        \"rs_per_kg\": 55.0,\n        \"tonnes\": 528375.0\n      },\n      {\n        \"fy\": \"2079/80\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 1562.6,\n        \"rs_per_kg\": 69.4,\n        \"tonnes\": 225042.0\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 928.8,\n        \"rs_per_kg\": 104.7,\n        \"tonnes\": 88694.0\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 1836.0,\n        \"rs_per_kg\": 78.4,\n        \"tonnes\": 234128.0\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"rice_type\": \"Milled\",\n        \"rs_crore\": 2038.5,\n        \"rs_per_kg\": 80.0,\n        \"tonnes\": 254733.0\n      },\n      {\n        \"fy\": \"2072/73\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 249.5,\n        \"rs_per_kg\": 26.4,\n        \"tonnes\": 94364.0\n      },\n      {\n        \"fy\": \"2073/74\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 428.7,\n        \"rs_per_kg\": 26.3,\n        \"tonnes\": 163302.0\n      },\n      {\n        \"fy\": \"2074/75\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 597.3,\n        \"rs_per_kg\": 27.8,\n        \"tonnes\": 215051.0\n      },\n      {\n        \"fy\": \"2075/76\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 684.6,\n        \"rs_per_kg\": 29.1,\n        \"tonnes\": 235168.0\n      },\n      {\n        \"fy\": \"2076/77\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 1048.0,\n        \"rs_per_kg\": 30.1,\n        \"tonnes\": 348336.0\n      },\n      {\n        \"fy\": \"2077/78\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 2055.0,\n        \"rs_per_kg\": 29.4,\n        \"tonnes\": 698062.0\n      },\n      {\n        \"fy\": \"2078/79\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 1699.1,\n        \"rs_per_kg\": 30.8,\n        \"tonnes\": 551749.0\n      },\n      {\n        \"fy\": \"2079/80\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 2075.1,\n        \"rs_per_kg\": 37.2,\n        \"tonnes\": 557753.0\n      },\n      {\n        \"fy\": \"2080/81\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 1294.1,\n        \"rs_per_kg\": 40.3,\n        \"tonnes\": 321119.0\n      },\n      {\n        \"fy\": \"2081/82\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 2152.4,\n        \"rs_per_kg\": 40.3,\n        \"tonnes\": 533715.0\n      },\n      {\n        \"fy\": \"2082/83\",\n        \"rice_type\": \"Paddy\",\n        \"rs_crore\": 1914.6,\n        \"rs_per_kg\": 40.1,\n        \"tonnes\": 477910.0\n      }\n    ]\n  },\n  \"encoding\": {\n    \"color\": {\n      \"field\": \"rice_type\",\n      \"legend\": {\n        \"orient\": \"top-left\"\n      },\n      \"scale\": {\n        \"domain\": [\n          \"Milled\",\n          \"Paddy\"\n        ],\n        \"range\": [\n          \"#378ADD\",\n          \"#B4B2A9\"\n        ]\n      },\n      \"title\": null,\n      \"type\": \"nominal\"\n    },\n    \"tooltip\": [\n      {\n        \"field\": \"fy\",\n        \"title\": \"Fiscal year\",\n        \"type\": \"ordinal\"\n      },\n      {\n        \"field\": \"rice_type\",\n        \"type\": \"nominal\"\n      },\n      {\n        \"field\": \"tonnes\",\n        \"format\": \",.0f\",\n        \"title\": \"Tonnes\",\n        \"type\": \"quantitative\"\n      }\n    ],\n    \"x\": {\n      \"axis\": {\n        \"labelAngle\": 0\n      },\n      \"field\": \"fy\",\n      \"title\": null,\n      \"type\": \"ordinal\"\n    },\n    \"y\": {\n      \"field\": \"tonnes\",\n      \"title\": \"Tonnes imported\",\n      \"type\": \"quantitative\"\n    }\n  },\n  \"height\": 300,\n  \"mark\": {\n    \"point\": true,\n    \"strokeWidth\": 2.5,\n    \"type\": \"line\"\n  },\n  \"title\": {\n    \"anchor\": \"start\",\n    \"subtitle\": \"Milled rice vs unmilled paddy, tonnes per fiscal year\",\n    \"text\": \"Paddy imports grew five- to six-fold, while milled rice rose and fell with India's rules\"\n  },\n  \"usermeta\": {\n    \"embedOptions\": {}\n  },\n  \"width\": \"container\"\n}"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "8842e50593e7c71e38c12ad87da00af4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>What it means:</strong> like onions, Nepal's main staple depends on India's export policy. When India\nrestricts, Nepal's official imports collapse within the same fiscal year. Why paddy imports grew\nso much is still an open question.</span>\n<h2 id=\"caveats\">Caveats</h2>\n<ul>\n<li><strong>Yearly totals only.</strong> The data can't show which months imports arrive.</li>\n<li><strong>Rupees aren't adjusted for inflation.</strong></li>\n<li><strong>Smuggling isn't in the data directly.</strong> Finding 2 combines the data pattern with outside reporting.</li>\n<li><strong>Official imports may understate what came in.</strong> During India's rice ban, some Indian rice reached Nepal without passing through customs.</li>\n</ul>\n<h2 id=\"what-id-look-at-next\">What I'd look at next</h2>\n<ul>\n<li>Why unmilled paddy imports grew five- to six-fold.</li>\n<li>What share of each food comes from India, year by year.</li>\n<li>When Indian produce takes over Kalimati market, using the <a href=\"https://opendatanepal.com/dataset/kalimati-tarkari-dataset\" rel=\"noopener noreferrer\" target=\"_blank\">Kalimati price dataset</a>.</li>\n</ul>\n<h2 id=\"sources\">Sources</h2>\n<ul>\n<li><a href=\"https://www.india.com/business/india-lifts-all-restrictions-on-onion-exports-amid-robust-produce-market-stability-6904367/\" rel=\"noopener noreferrer\" target=\"_blank\">India lifts all restrictions on onion exports</a>: onion ban dates</li>\n<li><a href=\"https://consumeraffairs.nic.in/sites/default/files/07-Aug-2024.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">India Dept. of Consumer Affairs, 7 Aug 2024</a>: India's onion exports to Nepal</li>\n<li><a href=\"https://newbusinessage.com/article/why-is-chinese-garlic-being-smuggled-into-india\" rel=\"noopener noreferrer\" target=\"_blank\">Why is Chinese garlic being smuggled into India?</a> (New Business Age)</li>\n<li><a href=\"https://newbusinessage.com/article/garlic-smuggling-to-india-behind-surge-in-imports-from-china-customs-department\" rel=\"noopener noreferrer\" target=\"_blank\">Garlic smuggling to India behind surge in imports from China</a> (New Business Age)</li>\n<li><a href=\"https://myrepublica.nagariknetwork.com/news/govt-restricts-chinese-garlic-imports-following-indias-concerns-48-58.html\" rel=\"noopener noreferrer\" target=\"_blank\">Govt restricts Chinese garlic imports following India's concerns</a> (Republica)</li>\n<li><a href=\"https://indiaseatradenews.com/?p=114189\" rel=\"noopener noreferrer\" target=\"_blank\">Govt directs agencies to stop illegal import of Chinese garlic</a>: ban date, 6 Sep 2005</li>\n<li><a href=\"https://in.thedollarbusiness.com/news/chinese-garlic-poses-threat-to-indian-spice/26146\" rel=\"noopener noreferrer\" target=\"_blank\">Chinese garlic poses threat to Indian spice trade</a> (July 2015)</li>\n<li><a href=\"https://kathmandupost.com/money/2022/09/25/rice-eaters-face-rising-prices-after-india-strangles-supply\" rel=\"noopener noreferrer\" target=\"_blank\">Rice eaters face rising prices after India strangles supply</a> (Kathmandu Post)</li>\n<li><a href=\"https://deccanherald.com/amp/story/india%2Fgovernment-lifts-curb-on-non-basmati-white-rice-exports-removes-floor-price-3245381\" rel=\"noopener noreferrer\" target=\"_blank\">Government lifts curb on non-basmati white rice exports</a> (Deccan Herald)</li>\n<li><a href=\"https://www.ifpri.org/blog/india-lifts-export-restrictions-on-rice/\" rel=\"noopener noreferrer\" target=\"_blank\">India lifts export restrictions on rice</a> (IFPRI)</li>\n<li><a href=\"https://kathmandupost.com/money/2024/11/11/rice-prices-on-boil-despite-india-removing-export-taxes\" rel=\"noopener noreferrer\" target=\"_blank\">Rice prices on boil despite India removing export taxes</a> (Kathmandu Post)</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
