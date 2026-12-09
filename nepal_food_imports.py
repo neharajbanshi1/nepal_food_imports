@@ -4,8 +4,7 @@
 #     "altair",
 #     "duckdb",
 #     "marimo",
-#     "polars[pyarrow]",
-#     "sqlglot",
+#     "pandas",
 # ]
 # ///
 import marimo
@@ -69,41 +68,41 @@ def _(mo):
 
 
 @app.cell
-def _(csv_path, mo):
-    trade = mo.sql(
-        f"""
-        -- hs8 is read as text so codes keep their leading zero (07032000, not 7032000)
+def _(csv_path):
+    import duckdb
+
+    # An in-memory DuckDB database: like nepal_food.db in DBeaver, but built fresh each run
+    con = duckdb.connect()
+
+    # The full export. hs8 is read as text so codes keep their leading zero (07032000, not 7032000)
+    con.execute(f"""
+        CREATE TABLE trade AS
         SELECT *
         FROM read_csv('{csv_path}', types = {{'hs8': 'VARCHAR', 'fy': 'VARCHAR'}})
-        """
-    )
-    return (trade,)
+    """)
 
-
-@app.cell
-def _(mo, trade):
-    imports = mo.sql(
-        f"""
-        -- Totals by product only (no double counting)
+    # Totals by product only (no double counting)
+    con.execute("""
+        CREATE VIEW imports AS
         SELECT fy, fy_start, hs8, product, qty, value
         FROM trade
         WHERE level = 'commodity'
-        """
-    )
-    return (imports,)
+    """)
 
-
-@app.cell
-def _(mo, trade):
-    imports_by_country = mo.sql(
-        f"""
-        -- Totals by product and country
+    # Totals by product and country
+    con.execute("""
+        CREATE VIEW imports_by_country AS
         SELECT fy, fy_start, hs8, product, partner, qty, value
         FROM trade
         WHERE level = 'partner'
-        """
-    )
-    return (imports_by_country,)
+    """)
+    return (con,)
+
+
+@app.cell
+def _(con):
+    con.sql("SELECT COUNT(*) AS rows FROM trade").df()
+    return
 
 
 @app.cell(hide_code=True)
@@ -115,14 +114,13 @@ def _(mo):
 
 
 @app.cell
-def _(mo, trade):
-    _units = mo.sql(
-        f"""
+def _(con):
+    _units = con.sql("""
         SELECT unit_std, COUNT(*) AS rows
         FROM trade
         GROUP BY unit_std
-        """
-    )
+        """).df()
+    _units
     return
 
 
@@ -137,17 +135,16 @@ def _(mo):
 
 
 @app.cell
-def _(imports, mo):
-    onions = mo.sql(
-        f"""
+def _(con):
+    onions = con.sql("""
         SELECT fy,
                ROUND(SUM(value) / 10000.0, 1) AS rs_crore
         FROM imports
         WHERE hs8 LIKE '070310%'
         GROUP BY fy, fy_start
         ORDER BY fy_start
-        """
-    )
+        """).df()
+    onions
     return (onions,)
 
 
@@ -200,9 +197,8 @@ def _(mo):
 
 
 @app.cell
-def _(imports, mo):
-    garlic = mo.sql(
-        f"""
+def _(con):
+    garlic = con.sql("""
         SELECT fy,
                ROUND(SUM(value) / 10000.0, 1)           AS rs_crore,
                ROUND(SUM(qty) / 1000.0, 0)              AS tonnes,
@@ -211,8 +207,8 @@ def _(imports, mo):
         WHERE hs8 LIKE '070320%'
         GROUP BY fy, fy_start
         ORDER BY fy_start
-        """
-    )
+        """).df()
+    garlic
     return (garlic,)
 
 
@@ -249,9 +245,8 @@ def _(mo):
 
 
 @app.cell
-def _(imports_by_country, mo):
-    garlic_by_country = mo.sql(
-        f"""
+def _(con):
+    garlic_by_country = con.sql("""
         SELECT fy,
                CASE WHEN partner = 'China' THEN 'China'
                     WHEN partner = 'India' THEN 'India'
@@ -262,8 +257,8 @@ def _(imports_by_country, mo):
           AND fy >= '2072/73'   -- same years as the other charts
         GROUP BY fy, fy_start, source
         ORDER BY fy_start, rs_crore DESC
-        """
-    )
+        """).df()
+    garlic_by_country
     return (garlic_by_country,)
 
 
@@ -323,9 +318,8 @@ def _(mo):
 
 
 @app.cell
-def _(imports, mo):
-    rice_by_type = mo.sql(
-        f"""
+def _(con):
+    rice_by_type = con.sql("""
         SELECT fy,
                CASE SUBSTR(hs8, 1, 6)
                    WHEN '100610' THEN 'Paddy'
@@ -338,15 +332,14 @@ def _(imports, mo):
         WHERE hs8 LIKE '1006%'
         GROUP BY fy, fy_start, rice_type
         ORDER BY rice_type, fy_start
-        """
-    )
-    return
+        """).df()
+    rice_by_type
+    return (rice_by_type,)
 
 
 @app.cell
-def _(imports, mo):
-    rice = mo.sql(
-        f"""
+def _(con):
+    rice = con.sql("""
         SELECT fy,
                CASE SUBSTR(hs8, 1, 6)
                    WHEN '100630' THEN 'Milled'
@@ -359,8 +352,8 @@ def _(imports, mo):
         WHERE SUBSTR(hs8, 1, 6) IN ('100630', '100610')
         GROUP BY fy, fy_start, rice_type
         ORDER BY rice_type, fy_start
-        """
-    )
+        """).df()
+    rice
     return (rice,)
 
 
@@ -412,9 +405,8 @@ def _(mo):
 
 
 @app.cell
-def _(imports, mo):
-    basmati = mo.sql(
-        f"""
+def _(con):
+    basmati = con.sql("""
         SELECT fy,
                CASE hs8
                    WHEN '10063010' THEN 'Basmati'
@@ -427,8 +419,8 @@ def _(imports, mo):
           AND fy >= '2079/80'   -- the basmati label starts in 2079/80
         GROUP BY fy, fy_start, kind
         ORDER BY fy_start, kind
-        """
-    )
+        """).df()
+    basmati
     return (basmati,)
 
 

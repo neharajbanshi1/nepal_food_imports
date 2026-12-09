@@ -2,7 +2,7 @@
   "version": "1",
   "metadata": {
     "marimo_version": "0.26.1",
-    "script_metadata_hash": "c74781727d990aaa1ae08f6f74b05958"
+    "script_metadata_hash": "25f1e37cd52832954c5e3e9abfbaffa2"
   },
   "cells": [
     {
@@ -59,12 +59,12 @@
     },
     {
       "id": "lEQa",
-      "code_hash": "33625284f077b0be5fcf3930eb1a1ced",
+      "code_hash": "c44b2e6d269adaee096932e8eab8130a",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='lEQa-0' random-id='84ddf318-71ee-8464-9d1b-da04228eac5c'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:94176.0,&#92;&quot;value&#92;&quot;:2529.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:93572376.0,&#92;&quot;value&#92;&quot;:2925221.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:6770461.0,&#92;&quot;value&#92;&quot;:410232.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:138240.0,&#92;&quot;value&#92;&quot;:15233.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07039000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Leeks and other alliaceous vegetables, nes&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:23630.0,&#92;&quot;value&#92;&quot;:686.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:340.0,&#92;&quot;value&#92;&quot;:135.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:346409088.0,&#92;&quot;value&#92;&quot;:9211622.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:103575.0,&#92;&quot;value&#92;&quot;:15353.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:1144418.0,&#92;&quot;value&#92;&quot;:55560.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;level&#92;&quot;:&#92;&quot;partner&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;Italy&#92;&quot;,&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;qty&#92;&quot;:150.0,&#92;&quot;value&#92;&quot;:16.0}&#93;&quot;' data-total-rows='441' data-total-columns='9' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;fy_start&quot;,&#91;&quot;date&quot;,&quot;date&quot;&#93;&#93;,&#91;&quot;level&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;hs8&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;product&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;partner&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;unit_std&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;qty&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;value&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<pre class='text-xs'>&lt;_duckdb.DuckDBPyConnection object at 0x7fb9919dbc40&gt;</pre>"
           }
         }
       ],
@@ -72,12 +72,12 @@
     },
     {
       "id": "PKri",
-      "code_hash": "10a9fd0bfeaa992ec43b723dd81cc37d",
+      "code_hash": "fa0172dd9f984f6b1199f8f1f3c9f38d",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='PKri-0' random-id='94d9aac6-a176-d062-4b25-4ac5cc48b791'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;qty&#92;&quot;:95231510.0,&#92;&quot;value&#92;&quot;:3051897.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;qty&#92;&quot;:8433048.0,&#92;&quot;value&#92;&quot;:536810.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07039000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Leeks and other alliaceous vegetables, nes&#92;&quot;,&#92;&quot;qty&#92;&quot;:72763.0,&#92;&quot;value&#92;&quot;:2019.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;qty&#92;&quot;:94364309.0,&#92;&quot;value&#92;&quot;:2494769.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;qty&#92;&quot;:9286583.0,&#92;&quot;value&#92;&quot;:417983.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10063000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Semi-milled or wholly milled rice, whether or not polished&#92;&quot;,&#92;&quot;qty&#92;&quot;:391304084.0,&#92;&quot;value&#92;&quot;:18758447.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2015-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10064000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Broken rice&#92;&quot;,&#92;&quot;qty&#92;&quot;:44652922.0,&#92;&quot;value&#92;&quot;:1131868.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2016-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;qty&#92;&quot;:123345526.0,&#92;&quot;value&#92;&quot;:3983087.0038599996},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2016-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;qty&#92;&quot;:4736409.0,&#92;&quot;value&#92;&quot;:393370.02994},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2016-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07039000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Leeks and other alliaceous vegetables, nes&#92;&quot;,&#92;&quot;qty&#92;&quot;:2200.0,&#92;&quot;value&#92;&quot;:21.525}&#93;&quot;' data-total-rows='93' data-total-columns='6' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;fy_start&quot;,&#91;&quot;date&quot;,&quot;date&quot;&#93;&#93;,&#91;&quot;hs8&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;product&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;qty&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;value&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='PKri-0' random-id='169f3871-64ca-f125-8b55-cafd100159f3'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;rows&#92;&quot;:441}&#93;&quot;' data-total-rows='1' data-total-columns='1' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;rows&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
@@ -85,19 +85,6 @@
     },
     {
       "id": "Xref",
-      "code_hash": "b26b444a448ac122b95a52e8fc8b4ad4",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<marimo-ui-element object-id='Xref-0' random-id='81bd3220-0713-d829-4816-a50f79d85cd2'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;qty&#92;&quot;:94176.0,&#92;&quot;value&#92;&quot;:2529.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07031000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Onions and shallots, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:93572376.0,&#92;&quot;value&#92;&quot;:2925221.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;qty&#92;&quot;:6770461.0,&#92;&quot;value&#92;&quot;:410232.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07032000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Garlic, fresh or chilled&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:138240.0,&#92;&quot;value&#92;&quot;:15233.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;07039000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Leeks and other alliaceous vegetables, nes&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:23630.0,&#92;&quot;value&#92;&quot;:686.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;qty&#92;&quot;:340.0,&#92;&quot;value&#92;&quot;:135.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10061000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Rice in the husk (paddy or rough)&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:346409088.0,&#92;&quot;value&#92;&quot;:9211622.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;qty&#92;&quot;:103575.0,&#92;&quot;value&#92;&quot;:15353.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;qty&#92;&quot;:1144418.0,&#92;&quot;value&#92;&quot;:55560.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2071/72&#92;&quot;,&#92;&quot;fy_start&#92;&quot;:&#92;&quot;2014-07-16&#92;&quot;,&#92;&quot;hs8&#92;&quot;:&#92;&quot;10062000&#92;&quot;,&#92;&quot;product&#92;&quot;:&#92;&quot;Husked (brown) rice&#92;&quot;,&#92;&quot;partner&#92;&quot;:&#92;&quot;Italy&#92;&quot;,&#92;&quot;qty&#92;&quot;:150.0,&#92;&quot;value&#92;&quot;:16.0}&#93;&quot;' data-total-rows='348' data-total-columns='7' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;fy_start&quot;,&#91;&quot;date&quot;,&quot;date&quot;&#93;&#93;,&#91;&quot;hs8&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;product&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;partner&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;qty&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;value&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "SFPL",
       "code_hash": "ca2fe4da0d7af55505d79d996b69b317",
       "outputs": [
         {
@@ -110,20 +97,20 @@
       "console": []
     },
     {
-      "id": "BYtC",
-      "code_hash": "d4a592a5fb335e18e4996662cdf979a2",
+      "id": "SFPL",
+      "code_hash": "7c0a10aa55268d2cb4d67a9096ffcf10",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='BYtC-0' random-id='e03287b8-2e85-d59e-ddbf-4cfc7e054ff3'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;rows&#92;&quot;:441}&#93;&quot;' data-total-rows='1' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;unit_std&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rows&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='SFPL-0' random-id='29a162e3-c5e7-0f4d-820d-21d7b044a619'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;unit_std&#92;&quot;:&#92;&quot;KG&#92;&quot;,&#92;&quot;rows&#92;&quot;:441}&#93;&quot;' data-total-rows='1' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;unit_std&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rows&quot;,&#91;&quot;integer&quot;,&quot;int64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "RGSE",
+      "id": "BYtC",
       "code_hash": "1a43446c2d3558fc1867929a23458317",
       "outputs": [
         {
@@ -136,20 +123,20 @@
       "console": []
     },
     {
-      "id": "Kclp",
-      "code_hash": "3be20c0efb75b934a103cbe3736f5e54",
+      "id": "RGSE",
+      "code_hash": "aa29ea9733682bc962bf956f9066e939",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='Kclp-0' random-id='59e0af9b-f6ee-af9d-7ac8-6d85c8beff30'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:305.2},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:398.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:466.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:527.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:297.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:246.8},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:617.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:675.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:215.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:442.2}&#93;&quot;' data-total-rows='11' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='RGSE-0' random-id='483372ff-9a0a-72e6-f71c-82fd51eca8b0'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:305.2},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:398.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:466.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:527.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:297.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:246.8},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:617.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:675.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:215.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:442.2}&#93;&quot;' data-total-rows='11' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "emfo",
+      "id": "Kclp",
       "code_hash": "2fb9b0608d6cfdc02ed052bce04715ef",
       "outputs": [
         {
@@ -162,7 +149,7 @@
       "console": []
     },
     {
-      "id": "Hstk",
+      "id": "emfo",
       "code_hash": "05ee1015aee6e14b7441681e8370f3dd",
       "outputs": [
         {
@@ -175,7 +162,7 @@
       "console": []
     },
     {
-      "id": "nWHF",
+      "id": "Hstk",
       "code_hash": "ab229eeb273a5e5065aae69bc15e8b2c",
       "outputs": [
         {
@@ -188,20 +175,20 @@
       "console": []
     },
     {
-      "id": "iLit",
-      "code_hash": "387604d04071c2d134e08916b6308ca6",
+      "id": "nWHF",
+      "code_hash": "c2f1312cc45d75fa5c2e0c828b9ce745",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='iLit-0' random-id='4a644096-0d32-46b2-fd60-8085e04749bd'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:53.7,&#92;&quot;tonnes&#92;&quot;:8433.0,&#92;&quot;rs_per_kg&#92;&quot;:63.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:39.3,&#92;&quot;tonnes&#92;&quot;:4736.0,&#92;&quot;rs_per_kg&#92;&quot;:83.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:61.4,&#92;&quot;tonnes&#92;&quot;:6966.0,&#92;&quot;rs_per_kg&#92;&quot;:88.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:37.2,&#92;&quot;tonnes&#92;&quot;:4930.0,&#92;&quot;rs_per_kg&#92;&quot;:75.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:31.5,&#92;&quot;tonnes&#92;&quot;:3113.0,&#92;&quot;rs_per_kg&#92;&quot;:101.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:106.0,&#92;&quot;tonnes&#92;&quot;:10061.0,&#92;&quot;rs_per_kg&#92;&quot;:105.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:105.4,&#92;&quot;tonnes&#92;&quot;:9141.0,&#92;&quot;rs_per_kg&#92;&quot;:115.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:111.3,&#92;&quot;tonnes&#92;&quot;:9094.0,&#92;&quot;rs_per_kg&#92;&quot;:122.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:222.5,&#92;&quot;tonnes&#92;&quot;:17041.0,&#92;&quot;rs_per_kg&#92;&quot;:130.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:675.4,&#92;&quot;tonnes&#92;&quot;:51256.0,&#92;&quot;rs_per_kg&#92;&quot;:131.8}&#93;&quot;' data-total-rows='11' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;tonnes&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;rs_per_kg&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='nWHF-0' random-id='b4960f9a-8ae2-f5ed-4fea-b078d11ca7e6'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:53.7,&#92;&quot;tonnes&#92;&quot;:8433.0,&#92;&quot;rs_per_kg&#92;&quot;:63.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:39.3,&#92;&quot;tonnes&#92;&quot;:4736.0,&#92;&quot;rs_per_kg&#92;&quot;:83.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:61.4,&#92;&quot;tonnes&#92;&quot;:6966.0,&#92;&quot;rs_per_kg&#92;&quot;:88.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:37.2,&#92;&quot;tonnes&#92;&quot;:4930.0,&#92;&quot;rs_per_kg&#92;&quot;:75.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:31.5,&#92;&quot;tonnes&#92;&quot;:3113.0,&#92;&quot;rs_per_kg&#92;&quot;:101.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:106.0,&#92;&quot;tonnes&#92;&quot;:10061.0,&#92;&quot;rs_per_kg&#92;&quot;:105.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:105.4,&#92;&quot;tonnes&#92;&quot;:9141.0,&#92;&quot;rs_per_kg&#92;&quot;:115.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:111.3,&#92;&quot;tonnes&#92;&quot;:9094.0,&#92;&quot;rs_per_kg&#92;&quot;:122.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:222.5,&#92;&quot;tonnes&#92;&quot;:17041.0,&#92;&quot;rs_per_kg&#92;&quot;:130.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:675.4,&#92;&quot;tonnes&#92;&quot;:51256.0,&#92;&quot;rs_per_kg&#92;&quot;:131.8}&#93;&quot;' data-total-rows='11' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;tonnes&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;rs_per_kg&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "ZHCJ",
+      "id": "iLit",
       "code_hash": "81e0412d9a02fd0cf7e6f4c787af4b39",
       "outputs": [
         {
@@ -214,7 +201,7 @@
       "console": []
     },
     {
-      "id": "ROlb",
+      "id": "ZHCJ",
       "code_hash": "282d03b497664b384c59f798e6496825",
       "outputs": [
         {
@@ -227,20 +214,20 @@
       "console": []
     },
     {
-      "id": "qnkX",
-      "code_hash": "9a6eddc00ce4dde37a996dfa771a529a",
+      "id": "ROlb",
+      "code_hash": "262c27969ac0b5de127bf781445a649f",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='qnkX-0' random-id='4d3551d4-69f2-fd65-bd96-0c64c287b120'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:50.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:3.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;Other&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:0.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:36.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:60.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:0.8},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;Other&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:0.2},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:29.5},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2.1}&#93;&quot;' data-total-rows='25' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;source&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='ROlb-0' random-id='30481790-b26a-643c-8c47-ce673b2f1eb8'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:50.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:3.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;Other&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:0.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:36.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:60.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:0.8},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;Other&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:0.2},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;China&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:29.5},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;source&#92;&quot;:&#92;&quot;India&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2.1}&#93;&quot;' data-total-rows='25' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;source&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "TqIu",
+      "id": "qnkX",
       "code_hash": "cb21ccf1a31c2c673624b3109a1a7eb8",
       "outputs": [
         {
@@ -253,7 +240,7 @@
       "console": []
     },
     {
-      "id": "Vxnm",
+      "id": "TqIu",
       "code_hash": "fd914ca01ef2f192d7002f3afb3e5f9a",
       "outputs": [
         {
@@ -266,7 +253,7 @@
       "console": []
     },
     {
-      "id": "DnEU",
+      "id": "Vxnm",
       "code_hash": "de86b4ac79b04734f7f8c4c5006ac00a",
       "outputs": [
         {
@@ -279,13 +266,26 @@
       "console": []
     },
     {
-      "id": "ulZA",
-      "code_hash": "4eafa3612230e25106f7e42fde6d3c41",
+      "id": "DnEU",
+      "code_hash": "ebc5f12fd8c62d1739d001525d27d846",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='ulZA-0' random-id='1bb8f5bf-ca99-8221-56cb-4c730e592014'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:1.13},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.82},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.73},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:1.12},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.93},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:2.61},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:1.54},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.29},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.31}&#93;&quot;' data-total-rows='44' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rice_type&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_arba&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='DnEU-0' random-id='a4e11c4e-c472-ff27-0d7b-821af52e28c4'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:1.13},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.82},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.73},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:1.12},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.93},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:2.61},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:1.54},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.29},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Broken&#92;&quot;,&#92;&quot;rs_arba&#92;&quot;:0.31}&#93;&quot;' data-total-rows='44' data-total-columns='3' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rice_type&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_arba&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "769dc51eabeef4998d0b1e1bc0c5c25e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='ulZA-0' random-id='8fa5d03e-a33f-2e6a-21e9-be15a55f7b84'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1875.8,&#92;&quot;tonnes&#92;&quot;:391304.0,&#92;&quot;rs_per_kg&#92;&quot;:47.9},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1875.9,&#92;&quot;tonnes&#92;&quot;:393923.0,&#92;&quot;rs_per_kg&#92;&quot;:47.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2279.9,&#92;&quot;tonnes&#92;&quot;:498198.0,&#92;&quot;rs_per_kg&#92;&quot;:45.8},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2459.2,&#92;&quot;tonnes&#92;&quot;:488982.0,&#92;&quot;rs_per_kg&#92;&quot;:50.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2223.8,&#92;&quot;tonnes&#92;&quot;:410919.0,&#92;&quot;rs_per_kg&#92;&quot;:54.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2762.1,&#92;&quot;tonnes&#92;&quot;:546877.0,&#92;&quot;rs_per_kg&#92;&quot;:50.5},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2904.6,&#92;&quot;tonnes&#92;&quot;:528375.0,&#92;&quot;rs_per_kg&#92;&quot;:55.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1562.6,&#92;&quot;tonnes&#92;&quot;:225042.0,&#92;&quot;rs_per_kg&#92;&quot;:69.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:928.8,&#92;&quot;tonnes&#92;&quot;:88694.0,&#92;&quot;rs_per_kg&#92;&quot;:104.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1836.0,&#92;&quot;tonnes&#92;&quot;:234128.0,&#92;&quot;rs_per_kg&#92;&quot;:78.4}&#93;&quot;' data-total-rows='22' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rice_type&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;tonnes&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;rs_per_kg&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
@@ -293,19 +293,6 @@
     },
     {
       "id": "ecfG",
-      "code_hash": "1267dbbea32384f41209616cd18731a9",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/html": "<marimo-ui-element object-id='ecfG-0' random-id='f7607666-0d26-7376-1cb4-22afe62c73a4'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2072/73&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1875.8,&#92;&quot;tonnes&#92;&quot;:391304.0,&#92;&quot;rs_per_kg&#92;&quot;:47.9},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2073/74&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1875.9,&#92;&quot;tonnes&#92;&quot;:393923.0,&#92;&quot;rs_per_kg&#92;&quot;:47.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2074/75&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2279.9,&#92;&quot;tonnes&#92;&quot;:498198.0,&#92;&quot;rs_per_kg&#92;&quot;:45.8},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2075/76&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2459.2,&#92;&quot;tonnes&#92;&quot;:488982.0,&#92;&quot;rs_per_kg&#92;&quot;:50.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2076/77&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2223.8,&#92;&quot;tonnes&#92;&quot;:410919.0,&#92;&quot;rs_per_kg&#92;&quot;:54.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2077/78&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2762.1,&#92;&quot;tonnes&#92;&quot;:546877.0,&#92;&quot;rs_per_kg&#92;&quot;:50.5},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2078/79&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:2904.6,&#92;&quot;tonnes&#92;&quot;:528375.0,&#92;&quot;rs_per_kg&#92;&quot;:55.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1562.6,&#92;&quot;tonnes&#92;&quot;:225042.0,&#92;&quot;rs_per_kg&#92;&quot;:69.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:928.8,&#92;&quot;tonnes&#92;&quot;:88694.0,&#92;&quot;rs_per_kg&#92;&quot;:104.7},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;rice_type&#92;&quot;:&#92;&quot;Milled&#92;&quot;,&#92;&quot;rs_crore&#92;&quot;:1836.0,&#92;&quot;tonnes&#92;&quot;:234128.0,&#92;&quot;rs_per_kg&#92;&quot;:78.4}&#93;&quot;' data-total-rows='22' data-total-columns='5' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rice_type&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;rs_crore&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;tonnes&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;rs_per_kg&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='true' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "Pvdt",
       "code_hash": "0a53ed6dc053d0420ded00bf8f98cb48",
       "outputs": [
         {
@@ -318,7 +305,7 @@
       "console": []
     },
     {
-      "id": "ZBYS",
+      "id": "Pvdt",
       "code_hash": "212724b8b174063b055add2c1661f581",
       "outputs": [
         {
@@ -331,20 +318,20 @@
       "console": []
     },
     {
-      "id": "aLJB",
-      "code_hash": "3fbba5d1156ff155ad7c287dcac8c131",
+      "id": "ZBYS",
+      "code_hash": "8e6d329235de5968798919dbd817ea9d",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='aLJB-0' random-id='e0a65d16-ce9d-707f-1e5a-9e27572805a2'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:50801.0,&#92;&quot;rs_per_kg&#92;&quot;:95.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:174242.0,&#92;&quot;rs_per_kg&#92;&quot;:62.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:48987.0,&#92;&quot;rs_per_kg&#92;&quot;:127.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:39707.0,&#92;&quot;rs_per_kg&#92;&quot;:76.9},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:68710.0,&#92;&quot;rs_per_kg&#92;&quot;:109.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:165418.0,&#92;&quot;rs_per_kg&#92;&quot;:65.5},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2082/83&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:71622.0,&#92;&quot;rs_per_kg&#92;&quot;:117.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2082/83&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:183111.0,&#92;&quot;rs_per_kg&#92;&quot;:65.4}&#93;&quot;' data-total-rows='8' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;kind&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;tonnes&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;rs_per_kg&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='ZBYS-0' random-id='224030bd-5ffe-ed04-2d64-9eb6588acde8'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:50801.0,&#92;&quot;rs_per_kg&#92;&quot;:95.1},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2079/80&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:174242.0,&#92;&quot;rs_per_kg&#92;&quot;:62.0},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:48987.0,&#92;&quot;rs_per_kg&#92;&quot;:127.3},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2080/81&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:39707.0,&#92;&quot;rs_per_kg&#92;&quot;:76.9},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:68710.0,&#92;&quot;rs_per_kg&#92;&quot;:109.6},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2081/82&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:165418.0,&#92;&quot;rs_per_kg&#92;&quot;:65.5},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2082/83&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Basmati&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:71622.0,&#92;&quot;rs_per_kg&#92;&quot;:117.4},{&#92;&quot;fy&#92;&quot;:&#92;&quot;2082/83&#92;&quot;,&#92;&quot;kind&#92;&quot;:&#92;&quot;Other milled rice&#92;&quot;,&#92;&quot;tonnes&#92;&quot;:183111.0,&#92;&quot;rs_per_kg&#92;&quot;:65.4}&#93;&quot;' data-total-rows='8' data-total-columns='4' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;fy&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;kind&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;tonnes&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;,&#91;&quot;rs_per_kg&quot;,&#91;&quot;number&quot;,&quot;float64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "nHfw",
+      "id": "aLJB",
       "code_hash": "cd20ca92aec9b9724d48334f376016cd",
       "outputs": [
         {
@@ -357,7 +344,7 @@
       "console": []
     },
     {
-      "id": "xXTn",
+      "id": "nHfw",
       "code_hash": "c3f9eee40fc6d449a56e345b8e3ee564",
       "outputs": [
         {
@@ -370,7 +357,7 @@
       "console": []
     },
     {
-      "id": "AjVT",
+      "id": "xXTn",
       "code_hash": "91a9d0012585dc6a9b286d2f08aa8f02",
       "outputs": [
         {
@@ -383,7 +370,7 @@
       "console": []
     },
     {
-      "id": "pHFh",
+      "id": "AjVT",
       "code_hash": "8842e50593e7c71e38c12ad87da00af4",
       "outputs": [
         {
